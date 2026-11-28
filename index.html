@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《阿甘正传》片段 · 教室表演规划（组内讨论版）</title>
+<style>
+  :root{
+    --bus:#E9A23B; --bus-dark:#C07F1E; --navy:#17324D; --navy-2:#244A6B;
+    --paper:#F7F3EA; --card:#FFFFFF; --ink:#22303C; --muted:#6B7A88;
+    --line:#D9D2C3; --red:#C4553B; --green:#2F6B5A; --soft:#EEF2F5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",-apple-system,sans-serif;
+    line-height:1.6;background-image:radial-gradient(rgba(23,50,77,.035) 1px,transparent 1px);background-size:18px 18px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+  a{color:var(--navy-2)}
+  /* ---- hero ---- */
+  .hero{background:var(--navy);color:#fff;padding:34px 0 30px;margin-bottom:0;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;bottom:-90px;width:320px;height:320px;border:34px solid rgba(233,162,59,.16);border-radius:50%}
+  .hero .wrap{padding-bottom:0}
+  .kicker{font-size:12px;letter-spacing:.22em;color:var(--bus);text-transform:uppercase;margin:0 0 8px}
+  .hero h1{margin:0 0 8px;font-size:30px;letter-spacing:.02em}
+  .hero .lead{margin:0 0 22px;font-size:14px;color:#C9D7E2;max-width:720px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px}
+  .badge{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 14px;font-size:13px}
+  .badge b{color:var(--bus);font-size:16px;margin-right:6px}
+  /* ---- nav ---- */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(247,243,234,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+  .nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+  .nav a{white-space:nowrap;font-size:12.5px;text-decoration:none;color:var(--navy);padding:6px 11px;border-radius:6px}
+  .nav a:hover{background:var(--navy);color:#fff}
+  /* ---- section ---- */
+  section{padding-top:38px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;border-bottom:2px solid var(--navy);padding-bottom:8px}
+  .sec-num{font-size:12px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--navy);border-radius:4px;padding:3px 8px}
+  .sec-head h2{margin:0;font-size:21px;color:var(--navy)}
+  .sec-head .hint{font-size:12px;color:var(--muted);margin-left:auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:0 1px 2px rgba(23,50,77,.04)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:var(--soft);color:var(--navy-2);margin-right:6px}
+  .tag.hot{background:#FBE9E3;color:var(--red)}
+  .tag.ok{background:#E4F0EB;color:var(--green)}
+  .en{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--navy)}
+  .muted{color:var(--muted);font-size:12.5px}
+  strong{color:var(--navy)}
+  /* ---- scene cards ---- */
+  .scene{display:flex;gap:14px;align-items:flex-start}
+  .scene .no{flex:0 0 42px;height:42px;border-radius:50%;background:var(--bus);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .scene h3{margin:2px 0 4px;font-size:15px}
+  .scene p{margin:0;font-size:13px;color:#465766}
+  /* ---- stage ---- */
+  .stage-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+  .stage-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+  .stage-box svg{width:100%;height:auto;display:block}
+  .switch{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+  .switch button{font:inherit;font-size:12.5px;padding:6px 12px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;cursor:pointer}
+  .switch button.on{background:var(--navy);color:#fff}
+  .legend{font-size:12px;color:#465766}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .legend div{margin-bottom:6px}
+  .callout{background:#FFF8E8;border-left:4px solid var(--bus);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px;margin-top:12px}
+  /* ---- duration bar ---- */
+  .bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:6px 0 8px}
+  .bar div{display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;white-space:nowrap;overflow:hidden;cursor:default}
+  .bar-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--muted)}
+  .bar-legend span i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+  /* ---- timeline ---- */
+  .tl{position:relative;padding-left:0;margin:0}
+  .tl-item{display:grid;grid-template-columns:78px 1fr;gap:14px;margin-bottom:10px}
+  .tl-time{text-align:right;font-family:Georgia,serif;font-size:14px;color:var(--navy);font-weight:700;padding-top:12px}
+  .tl-time small{display:block;font-family:inherit;font-size:11px;color:var(--muted);font-weight:400}
+  .tl-body{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy-2);border-radius:8px;padding:12px 16px;cursor:pointer}
+  .tl-body.optional{border-left-color:var(--red);background:#FFF9F6}
+  .tl-body h3{margin:0 0 4px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .tl-body .q{font-size:12.5px;color:#465766;margin:0}
+  .tl-detail{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px}
+  .tl-body.open .tl-detail{display:block}
+  .tl-detail .line{margin-bottom:6px}
+  .tl-detail .line .who{display:inline-block;min-width:74px;font-weight:700;color:var(--navy);font-size:11.5px}
+  .arrow{float:right;font-size:11px;color:var(--muted)}
+  /* ---- people ---- */
+  .role{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;position:relative}
+  .role .top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .role .dot{width:10px;height:10px;border-radius:50%;background:var(--bus)}
+  .role h3{margin:0;font-size:14.5px}
+  .role .cnt{font-size:11px;color:var(--muted);margin-left:auto}
+  .role p{margin:0 0 10px;font-size:12.5px;color:#465766}
+  .role label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+  .role input{width:100%;font:inherit;font-size:13px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#FAFCFD;color:var(--ink)}
+  .role input:focus{outline:2px solid var(--bus);border-color:transparent}
+  .role.lead{border-top:3px solid var(--bus)}
+  /* ---- props table ---- */
+  table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-size:12px;letter-spacing:.03em}
+  td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+  .price{color:var(--green);font-weight:700;white-space:nowrap}
+  .total{display:flex;align-items:center;gap:14px;margin-top:12px;padding:12px 16px;background:#E4F0EB;border-radius:8px;color:var(--green);font-size:14px}
+  .total b{font-size:20px}
+  .checkline{display:flex;align-items:flex-start;gap:9px;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .checkline:last-child{border-bottom:none}
+  input[type=checkbox]{width:16px;height:16px;accent-color:var(--green);flex:0 0 auto;margin-top:3px}
+  /* ---- script ---- */
+  .script-table{font-size:12.8px}
+  .script-table td:first-child{white-space:normal;font-family:Georgia,serif;font-weight:700;color:var(--navy);width:110px}
+  .script-table .cn{color:var(--muted);font-size:11.5px;font-family:inherit}
+  .script-table tr.optional td{background:#FFF9F6}
+  /* ---- misc ---- */
+  .step{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+  .step .n{flex:0 0 28px;height:28px;border-radius:6px;background:var(--navy);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .step p{margin:2px 0 0;font-size:13px}
+  .warn{background:#FBE9E3;border:1px solid #E9C4B8;border-radius:8px;padding:12px 16px;font-size:13px;color:#7B3527}
+  /* ---- discussion ---- */
+  .vote{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+  .vote .row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+  .vote .row:last-of-type{border-bottom:none}
+  .vote .row span{color:var(--muted);font-size:12px;display:block}
+  .btnrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  button.act{font:inherit;font-size:13px;padding:9px 16px;border-radius:7px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+  button.act.ghost{background:#fff;color:var(--navy)}
+  button.act:hover{opacity:.88}
+  #copyMsg{font-size:12px;color:var(--green);margin-top:8px;min-height:18px}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+  @media(max-width:820px){
+    .grid2,.grid3,.stage-layout{grid-template-columns:1fr}
+    .hero h1{font-size:23px}
+    .tl-item{grid-template-columns:64px 1fr}
+  }
+  @media print{
+    .nav,.btnrow,.switch{display:none}
+    body{background:#fff}
+    .hero{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section{page-break-inside:avoid}
+    .wrap{max-width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Forrest Gump · Classroom Performance Plan</p>
+    <h1>《阿甘正传》片段 · 教室表演规划</h1>
+    <p class="lead">还原必修二 Unit 1《Forrest Gump (Excerpt)》校车片段的电影开场：小阿甘被同学排挤、听见「全世界最甜美的声音」，以及可选的「Run, Forrest, Run!」奔跑高潮。本页用于组内对词、站位与分工讨论，填写内容会自动保存在本机浏览器。</p>
+    <div class="badges">
+      <div class="badge"><b>8 min</b>标准时长（6–10 可调）</div>
+      <div class="badge"><b>4 × 5 m</b>表演范围上限</div>
+      <div class="badge"><b>全男生</b>不做性别还原</div>
+      <div class="badge"><b>≤ 10 元</b>道具以自制为主</div>
+      <div class="badge"><b>8–9 人</b>6 人也能演</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav"><div class="wrap">
+  <a href="#s1">01 还原哪一段</a>
+  <a href="#s2">02 舞台站位图</a>
+  <a href="#s3">03 时长分配</a>
+  <a href="#s4">04 分场脚本</a>
+  <a href="#s5">05 人员安排</a>
+  <a href="#s6">06 道具与预算</a>
+  <a href="#s7">07 排练·安全·应急</a>
+  <a href="#s8">08 待定事项</a>
+</div></div>
+
+<div class="wrap">
+
+<!-- 01 -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">01</span><h2>还原哪一段</h2><span class="hint">教材课文 + 电影后续，主次分明</span></div>
+  <div class="grid2">
+    <div class="card scene">
+      <div class="no">A</div>
+      <div>
+        <h3>主场景（必演）· 校车上的第一次相遇</h3>
+        <p><span class="tag">课文原句</span>妈妈送上车 → 与司机 Dorothy Harris 对话 → 三次被拒绝 <span class="en">This seat's taken / It's taken! / You can't sit here.</span> → 珍妮让座 → 「stupid is as stupid does」→ <span class="en">peas and carrots</span>。约 5 分钟，是评分与还原度的主体。</p>
+      </div>
+    </div>
+    <div class="card scene">
+      <div class="no" style="background:var(--red)">B</div>
+      <div>
+        <h3>加演（可删）· Run, Forrest, Run!</h3>
+        <p><span class="tag hot">电影后续</span>放学土路上被骑车男孩追打、扔纸团，珍妮连喊三声 <span class="en">Run, Forrest, run!</span>，腿箍散架、阿甘越跑越直。约 2.5 分钟，负责把 6 分钟撑到 8 分钟并给情绪高潮；<strong>时间紧或人手少直接砍掉，不影响 A 的完整性</strong>。</p>
+      </div>
+    </div>
+  </div>
+  <div class="callout">还原度抓三个细节：① 阿甘膝盖不打弯、脚拖地的<strong>腿箍步态</strong>，说话慢半拍、不直视人；② 三次拒绝<strong>一句比一句冷、一句比一句快</strong>；③ 珍妮开口前，旁白那句 <span class="en">the sweetest voice in the wide world</span> 要留足安静，让全场只听见她一个人。</div>
+</section>
+
+<!-- 02 -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">02</span><h2>4 m × 5 m 舞台站位图</h2><span class="hint">俯视 · 课桌即是布景</span></div>
+  <div class="stage-layout">
+    <div class="stage-box">
+      <div class="switch">
+        <button class="on" data-view="bus" onclick="setView('bus',this)">视图 A：校车场景</button>
+        <button data-view="run" onclick="setView('run',this)">视图 B：加演奔跑</button>
+      </div>
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+        <defs>
+          <marker id="arw" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#C4553B"/>
+          </marker>
+        </defs>
+        <!-- 外框 -->
+        <rect x="24" y="24" width="352" height="440" rx="6" fill="#FBFAF6" stroke="#17324D" stroke-width="2.5"/>
+        <!-- 尺寸 -->
+        <text x="200" y="16" text-anchor="middle" font-size="12" fill="#17324D" font-weight="700">4 m</text>
+        <text x="12" y="248" text-anchor="middle" font-size="12" fill="#17324D" font-weight="700" transform="rotate(-90 12 248)">5 m</text>
+        <text x="200" y="486" text-anchor="middle" font-size="12" fill="#6B7A88">观众席 / 教室前方（不占用表演区）</text>
+        <line x1="24" y1="470" x2="376" y2="470" stroke="#B9B1A0" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <!-- ========== A 组：校车 ========== -->
+        <g id="viewBus">
+          <rect x="40" y="44" width="206" height="330" rx="10" fill="#FFF6E2" stroke="#E9A23B" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="52" y="62" font-size="11" fill="#C07F1E" font-weight="700">校车车厢（课桌拼成）</text>
+          <!-- 车门 -->
+          <rect x="44" y="76" width="44" height="52" rx="4" fill="#E9A23B" opacity=".35" stroke="#C07F1E"/>
+          <text x="66" y="98" text-anchor="middle" font-size="9.5" fill="#8A5B12">车门</text>
+          <text x="66" y="112" text-anchor="middle" font-size="8" fill="#8A5B12">SCHOOL BUS</text>
+          <!-- 司机 -->
+          <circle cx="104" cy="100" r="13" fill="#244A6B"/>
+          <text x="104" y="104" text-anchor="middle" font-size="9" fill="#fff">司机</text>
+          <text x="104" y="130" text-anchor="middle" font-size="9" fill="#465766">Dorothy</text>
+
+          <!-- 两排长椅（黄色条 = 课桌） -->
+          <rect x="100" y="150" width="132" height="30" rx="4" fill="#E9A23B" stroke="#C07F1E"/>
+          <rect x="100" y="150" width="44" height="30" fill="#F4C36A" stroke="#C07F1E"/>
+          <rect x="144" y="150" width="44" height="30" fill="#F4C36A" stroke="#C07F1E"/>
+          <rect x="188" y="150" width="44" height="30" fill="#F4C36A" stroke="#C07F1E"/>
+          <text x="122" y="170" text-anchor="middle" font-size="9" fill="#6B4A0F">Boy 1</text>
+          <text x="166" y="170" text-anchor="middle" font-size="9" fill="#6B4A0F">Boy 2</text>
+          <text x="210" y="170" text-anchor="middle" font-size="9" fill="#6B4A0F">大女孩</text>
+
+          <rect x="100" y="238" width="132" height="30" rx="4" fill="#E9A23B" stroke="#C07F1E"/>
+          <rect x="100" y="238" width="44" height="30" fill="#F4C36A" stroke="#C07F1E"/>
+          <rect x="144" y="238" width="44" height="30" fill="#F4C36A" stroke="#C07F1E"/>
+          <rect x="188" y="238" width="44" height="30" fill="#2F6B5A" stroke="#1E4C3F"/>
+          <text x="122" y="258" text-anchor="middle" font-size="9" fill="#6B4A0F">瞪眼男孩</text>
+          <text x="166" y="258" text-anchor="middle" font-size="9" fill="#6B4A0F">空位</text>
+          <text x="210" y="258" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">Jenny</text>
+
+          <!-- 过道 -->
+          <rect x="100" y="184" width="132" height="50" fill="#FFFFFF" opacity=".75"/>
+          <text x="166" y="205" text-anchor="middle" font-size="9.5" fill="#6B7A88">过道 约 1 m</text>
+          <path d="M232,210 L108,210 L108,172" stroke="#17324D" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#arw)"/>
+          <text x="168" y="228" text-anchor="middle" font-size="9" fill="#17324D">阿甘拖腿找座，三次被拒</text>
+
+          <!-- 等车点 -->
+          <circle cx="66" cy="330" r="12" fill="#C4553B"/>
+          <circle cx="90" cy="330" r="12" fill="#244A6B"/>
+          <text x="78" y="356" text-anchor="middle" font-size="9.5" fill="#465766">等车点：妈妈 + 阿甘</text>
+          <text x="78" y="370" text-anchor="middle" font-size="9" fill="#6B7A88">挥手 → 上车</text>
+        </g>
+
+        <!-- ========== B 组：加演区 ========== -->
+        <g id="viewRun" opacity="0.18">
+          <rect x="258" y="44" width="104" height="330" rx="10" fill="#F3EEE3" stroke="#C4553B" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="310" y="62" text-anchor="middle" font-size="10.5" fill="#C4553B" font-weight="700">土路 / 奔跑区</text>
+          <text x="310" y="78" text-anchor="middle" font-size="9" fill="#8A5B4A">桌椅不动，原地转场</text>
+          <circle cx="286" cy="150" r="10" fill="#244A6B"/>
+          <circle cx="312" cy="138" r="10" fill="#244A6B"/>
+          <circle cx="338" cy="152" r="10" fill="#244A6B"/>
+          <text x="310" y="176" text-anchor="middle" font-size="9" fill="#465766">追打男孩（慢动作）</text>
+          <circle cx="300" cy="238" r="13" fill="#2F6B5A"/>
+          <text x="300" y="242" text-anchor="middle" font-size="8.5" fill="#fff">Jenny</text>
+          <text x="300" y="264" text-anchor="middle" font-size="9" fill="#2F6B5A">站定喊三声 Run!</text>
+          <circle cx="268" cy="300" r="13" fill="#E9A23B" stroke="#C07F1E"/>
+          <text x="268" y="304" text-anchor="middle" font-size="8.5" fill="#6B4A0F">阿甘</text>
+          <text x="268" y="326" text-anchor="middle" font-size="9" fill="#8A5B12">腿箍在此扯断</text>
+          <!-- 顺时针外圈跑动 -->
+          <path d="M268,300 L268,392 L352,392 L352,96 L268,96 L268,300"
+                stroke="#C4553B" stroke-width="2.4" fill="none" stroke-dasharray="7 5" marker-end="url(#arw)"/>
+          <text x="310" y="410" text-anchor="middle" font-size="9.5" fill="#C4553B">顺时针外圈，最多 2 圈，不冲观众</text>
+        </g>
+
+        <!-- 旁白音效（两视图共有） -->
+        <g>
+          <rect x="258" y="394" width="104" height="56" rx="6" fill="#EEF2F5" stroke="#B7C3D6"/>
+          <text x="310" y="414" text-anchor="middle" font-size="10" fill="#17324D" font-weight="700">旁白 + 音效</text>
+          <text x="310" y="430" text-anchor="middle" font-size="9" fill="#6B7A88">站区外右后角</text>
+          <text x="310" y="444" text-anchor="middle" font-size="9" fill="#6B7A88">持稿 / 手机 BGM</text>
+        </g>
+      </svg>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3 style="margin:0 0 10px;font-size:15px;color:var(--navy)">摆场三步</h3>
+        <div class="step"><div class="n">1</div><p>把 <strong>4–6 张课桌</strong> 分两排相对摆好当长椅，中间留约 1 m 过道；左前角两把椅子 + 一张写「SCHOOL BUS」的 A4 纸就是车门。</p></div>
+        <div class="step"><div class="n">2</div><p>右半 <strong>2 m × 3 m 留空</strong>，什么都不放，专门给加演的追赶和绕场跑；观众在 5 m 一侧。</p></div>
+        <div class="step"><div class="n">3</div><p>旁白与音效站在<strong>表演区外右后角</strong>，不占面积；全场只用这一个固定机位式布景，转场靠灯光/旁白，不搬桌椅。</p></div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3 style="margin:0 0 10px;font-size:15px;color:var(--navy)">图例</h3>
+        <div class="legend">
+          <div><i style="background:#E9A23B"></i>课桌拼成的校车长椅 / 黄框为车厢</div>
+          <div><i style="background:#2F6B5A"></i>珍妮（让座位 / 加演喊话位）</div>
+          <div><i style="background:#244A6B"></i>司机、男孩、妈妈等配角</div>
+          <div><i style="background:#C4553B"></i>阿甘起点、跑动路线、加演区</div>
+          <div><i style="background:#EEF2F5;border:1px solid #B7C3D6"></i>旁白与音效区（区外）</div>
+        </div>
+      </div>
+      <div class="callout">点击上方两个按钮切换视图：视图 A 是课文主场景的座位与动线，视图 B 是加演时的奔跑区。<strong>桌椅全程不动</strong>，是这套方案能在教室落地的关键。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">03</span><h2>时长分配</h2><span class="hint">共 8:00，删去红段即 5:30–6:00</span></div>
+  <div class="card">
+    <div class="bar">
+      <div style="width:8.3%;background:#8FA6B8" title="0:00–0:40 等车">0:40</div>
+      <div style="width:8.3%;background:#244A6B" title="0:40–1:20 上车">0:40</div>
+      <div style="width:14.6%;background:#3E6C8E" title="1:20–2:30 被拒三连">1:10</div>
+      <div style="width:25%;background:#E9A23B;color:#5B3B08" title="2:30–4:30 遇见珍妮">2:00</div>
+      <div style="width:6.3%;background:#C9B48A;color:#4A3A1C" title="4:30–5:00 收束">0:30</div>
+      <div style="width:31.3%;background:#C4553B" title="5:00–7:30 加演（可删）">2:30 加演</div>
+      <div style="width:6.2%;background:#2F6B5A" title="7:30–8:00 谢幕">0:30</div>
+    </div>
+    <div class="bar-legend">
+      <span><i style="background:#8FA6B8"></i>等车</span>
+      <span><i style="background:#244A6B"></i>上车对话</span>
+      <span><i style="background:#3E6C8E"></i>被拒三连</span>
+      <span><i style="background:#E9A23B"></i>遇见珍妮（核心）</span>
+      <span><i style="background:#C4553B"></i>Run, Forrest, Run!（可删）</span>
+      <span><i style="background:#2F6B5A"></i>谢幕</span>
+    </div>
+    <p class="muted" style="margin:12px 0 0">控制办法：旁白是全场的节拍器，每句台词后留 1–2 秒反应；想压到 6 分钟就砍红段，想撑到 10 分钟就把旁白放慢、加一次谢幕返场，<strong>不要临时加台词</strong>。</p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">04</span><h2>分场脚本（点击卡片展开全文）</h2><span class="hint">台词取教材课文原句</span></div>
+  <div class="tl">
+    <div class="tl-item"><div class="tl-time">0:00<small>0:40</small></div><div class="tl-body" onclick="tg(this)">
+      <h3>序 · 等车 <span class="tag">A</span><span class="arrow">展开 +</span></h3>
+      <p class="q">妈妈送到校车门口，成年阿甘的旁白把观众带进回忆。</p>
+      <div class="tl-detail">
+        <div class="line"><span class="who">MRS GUMP</span><span class="en">You do your very best now, Forrest.</span></div>
+        <div class="line"><span class="who">FORREST</span><span class="en">I sure will, Momma.</span></div>
+        <div class="line"><span class="who">V.O.</span><span class="en">I remember the bus ride on the first day of school very well.</span></div>
+        <p class="muted">动作：左前门外，妈妈挥手，阿甘戴腿箍拖脚站定；BGM 极轻。旁白起即计时开始。</p>
+      </div></div></div>
+
+    <div class="tl-item"><div class="tl-time">0:40<small>1:20</small></div><div class="tl-body" onclick="tg(this)">
+      <h3>上车 · 与司机对话 <span class="tag">A</span><span class="arrow">展开 +</span></h3>
+      <p class="q">「现在我们就不再是陌生人了」——全片最著名的开场对白之一。</p>
+      <div class="tl-detail">
+        <div class="line"><span class="who">DRIVER</span><span class="en">Are you coming along?</span></div>
+        <div class="line"><span class="who">FORREST</span><span class="en">Momma said not to be taking rides from strangers.</span></div>
+        <div class="line"><span class="who">DRIVER</span><span class="en">This is the bus to school.</span></div>
+        <div class="line"><span class="who">FORREST</span><span class="en">I'm Forrest. Forrest Gump.</span></div>
+        <div class="line"><span class="who">DRIVER</span><span class="en">I'm Dorothy Harris.</span></div>
+        <div class="line"><span class="who">FORREST</span><span class="en">Well, now we aren't strangers anymore.</span></div>
+        <p class="muted">动作：敲桌＝车门开；阿甘膝盖不打弯地上台阶；司机在最后一句要笑出来，这是全场第一个暖点。</p>
+      </div></div></div>
+
+    <div class="tl-item"><div class="tl-time">1:20<small>2:30</small></div><div class="tl-body" onclick="tg(this)">
+      <h3>被拒三连 <span class="tag">A</span><span class="arrow">展开 +</span></h3>
+      <p class="q">三次拒绝 + 两个无声动作，把「欺负」演成节奏，不靠推搡。</p>
+      <div class="tl-detail">
+        <div class="line"><span class="who">BOY 1</span><span class="en">This seat's taken.</span></div>
+        <div class="line"><span class="who">BOY 2</span><span class="en">It's taken!</span></div>
+        <div class="line"><span class="who">BOY 3</span><span class="en">You can't sit here.</span></div>
+        <div class="line"><span class="who">V.O.</span><span class="en">You know, it's funny what a young man recollects… But, I do remember the first time I heard the sweetest voice in the wide world.</span></div>
+        <p class="muted">动作：阿甘沿过道慢慢走，三句一句比一句快、一句比一句响；大女孩往空座挪开并摇头、独坐男孩抬头瞪眼，都不出声。旁白长句可略作删节，但 <span class="en">sweetest voice</span> 必须留，且前面留 2 秒安静。</p>
+      </div></div></div>
+
+    <div class="tl-item"><div class="tl-time">2:30<small>4:30</small></div><div class="tl-body" onclick="tg(this)">
+      <h3>遇见珍妮（核心段） <span class="tag ok">台词最多</span><span class="arrow">展开 +</span></h3>
+      <p class="q">从「You can sit here if you want」到「Forrest Gump. Forrest Gump.」</p>
+      <div class="tl-detail">
+        <div class="line"><span class="who">JENNY</span><span class="en">You can sit here if you want.</span> <span class="cn">／Well, are you gonna sit down, or aren't ya?</span></div>
+        <div class="line"><span class="who">V.O.</span><span class="en">I had never seen anything so beautiful in my life. She was like an angel.</span></div>
+        <div class="line"><span class="who">JENNY</span><span class="en">What's wrong with your legs?</span></div>
+        <div class="line"><span class="who">FORREST</span><span class="en">Um, nothing at all, thank you. My legs are just fine and dandy.</span></div>
+        <div class="line"><span class="who">JENNY</span><span class="en">Are you stupid or something?</span></div>
+        <div class="line"><span class="who">FORREST</span><span class="en">Momma says stupid is as stupid does.</span></div>
+        <div class="line"><span class="who">JENNY</span><span class="en">I'm Jenny.</span></div>
+        <div class="line"><span class="who">FORREST</span><span class="en">I'm Forrest Gump. Forrest Gump.</span></div>
+        <p class="muted">动作：珍妮往里挪、拍一下空位，阿甘笨拙坐下；全场唯一一次两人对视（约 3 秒）。BGM 轻起。阿甘语速要比所有人都慢半拍。</p>
+      </div></div></div>
+
+    <div class="tl-item"><div class="tl-time">4:30<small>5:00</small></div><div class="tl-body" onclick="tg(this)">
+      <h3>收束 · peas and carrots <span class="tag">A 终点</span><span class="arrow">展开 +</span></h3>
+      <p class="q"><span class="en">From that day on, we was always together.</span></p>
+      <div class="tl-detail">
+        <div class="line"><span class="who">V.O.</span><span class="en">From that day on, we was always together. Jenny and me was like peas and carrots.</span></div>
+        <p class="muted">两人并肩定格 3 秒，音效渐弱。<strong>纯课文版到此结束，约 5:30–6:00</strong>，已满足 5–10 分钟要求。</p>
+      </div></div></div>
+
+    <div class="tl-item"><div class="tl-time">5:00<small>7:30</small></div><div class="tl-body optional" onclick="tg(this)">
+      <h3>加演 · Run, Forrest, Run! <span class="tag hot">可删</span><span class="arrow">展开 +</span></h3>
+      <p class="q">腿箍散架的那一刻，是电影最经典的画面。</p>
+      <div class="tl-detail">
+        <div class="line"><span class="who">BOY</span><span class="en">Hey, stupid!</span></div>
+        <div class="line"><span class="who">JENNY</span><span class="en">Quit it! Run, Forrest, run!</span></div>
+        <div class="line"><span class="who">BOYS</span><span class="en">Move it! Move it!</span></div>
+        <div class="line"><span class="who">JENNY</span><span class="en">Run, Forrest! Run!</span></div>
+        <div class="line"><span class="who">V.O.</span><span class="en">Now, it used to be, I ran to get where I was going. I never thought it would take me anywhere.</span></div>
+        <p class="muted">动作：不搬桌椅，靠旁白一句转场到右侧空地；男孩手持 A4「车把」慢动作追、废纸团只轻抛向地面；珍妮站定连喊三声，阿甘一扯，纸胶带断开、纸板碎片落下，随即沿外圈顺时针跑两圈，步子越跑越直、越跑越快。跺脚＝奔跑声，拍腿＝腿箍散架声。</p>
+      </div></div></div>
+
+    <div class="tl-item"><div class="tl-time">7:30<small>8:00</small></div><div class="tl-body" onclick="tg(this)">
+      <h3>谢幕 <span class="tag ok">收尾</span><span class="arrow">展开 +</span></h3>
+      <p class="q"><span class="en">Mama always said, "Life was like a box of chocolates."</span></p>
+      <div class="tl-detail">
+        <p class="muted">全体回场定格、鞠躬。总时长 8:00；若放慢旁白、加一次返场可到 10:00，仍在要求区间内。</p>
+      </div></div></div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">05</span><h2>人员安排</h2><span class="hint">在卡片里直接填名字，自动保存</span></div>
+  <div class="grid3" id="roles">
+    <div class="role lead"><div class="top"><span class="dot"></span><h3>小阿甘 Forrest</h3><span class="cnt">1 人 · 主角</span></div>
+      <p>台词最多。膝盖不打弯、脚拖地的腿箍步态，语速慢半拍，不直视人。</p>
+      <label>谁来演</label><input data-role="小阿甘 Forrest" placeholder="填名字"></div>
+    <div class="role lead"><div class="top"><span class="dot" style="background:var(--green)"></span><h3>珍妮 Jenny</h3><span class="cnt">1 人 · 主角</span></div>
+      <p>男生反串，只挂手写 JENNY 胸牌，不做性别还原。声音要亮、要甜。</p>
+      <label>谁来演</label><input data-role="珍妮 Jenny" placeholder="填名字"></div>
+    <div class="role"><div class="top"><span class="dot" style="background:var(--navy)"></span><h3>旁白 V.O.</h3><span class="cnt">1 人 · 节拍器</span></div>
+      <p>站表演区外持稿，控制全场节奏与转场；兼场务。可由司机兼任。</p>
+      <label>谁来演</label><input data-role="旁白 V.O." placeholder="填名字"></div>
+    <div class="role"><div class="top"><span class="dot" style="background:var(--navy)"></span><h3>冈普太太</h3><span class="cnt">1 人 · 40 秒</span></div>
+      <p>只在开场出现，一句台词 + 挥手；之后兼道具/音效。</p>
+      <label>谁来演</label><input data-role="冈普太太" placeholder="填名字"></div>
+    <div class="role"><div class="top"><span class="dot" style="background:var(--navy)"></span><h3>司机 Dorothy Harris</h3><span class="cnt">1 人</span></div>
+      <p>坐车门旁，六句对白，最后一句要笑；可兼 Boy 3。</p>
+      <label>谁来演</label><input data-role="司机 Dorothy Harris" placeholder="填名字"></div>
+    <div class="role"><div class="top"><span class="dot" style="background:var(--navy)"></span><h3>拒绝三连 Boy 1/2/3</h3><span class="cnt">3 人 · 可合并</span></div>
+      <p>一句比一句冷、一句比一句响；含大女孩与瞪眼男孩两个无声动作；兼加演追打者。</p>
+      <label>谁来演（用 / 分隔）</label><input data-role="Boy 1/2/3" placeholder="甲 / 乙 / 丙"></div>
+    <div class="role"><div class="top"><span class="dot" style="background:var(--red)"></span><h3>加演追打男孩</h3><span class="cnt">2–3 人 · 兼岗</span></div>
+      <p>由 Boy 1–3 兼任，手持 A4 纸「车把」慢动作追，不搬真自行车。</p>
+      <label>谁来演</label><input data-role="加演追打男孩" placeholder="由 Boy 兼"></div>
+    <div class="role"><div class="top"><span class="dot" style="background:#8FA6B8"></span><h3>音效 / 道具</h3><span class="cnt">1–2 人 · 兼岗</span></div>
+      <p>纸板腿箍、纸团、开门声、跺脚声、手机 BGM；《Forrest Gump Suite》或免费音效。</p>
+      <label>谁来负责</label><input data-role="音效 / 道具" placeholder="填名字"></div>
+    <div class="role"><div class="top"><span class="dot" style="background:#B9B1A0"></span><h3>无声乘客（可选）</h3><span class="cnt">0–2 人</span></div>
+      <p>人手富余时加，坐在长椅上做冷眼、扭头等反应，不占台词。</p>
+      <label>谁来演</label><input data-role="无声乘客" placeholder="选填"></div>
+  </div>
+  <div class="callout"><strong>弹性配置：</strong>8–9 人为标准；只有 6 人时，Boy 合并成 2 人、旁白由司机兼、直接砍加演；人手富余就加 2 名无声乘客。全员男生，珍妮只靠胸牌与站位区分，不涉及性别还原。</div>
+</section>
+
+<!-- 06 -->
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">06</span><h2>道具准备与预算</h2><span class="hint">能不买就不买</span></div>
+  <table>
+    <tr><th style="width:130px">道具</th><th>自制做法</th><th style="width:90px">成本</th><th style="width:80px">状态</th></tr>
+    <tr><td>校车车厢</td><td>4–6 张课桌分两排拼成相对长椅，中间留 1 m 过道；两把椅子加一张写「SCHOOL BUS」的 A4 纸当车门。<span class="cn">教室现有，零改动</span></td><td class="price">0 元</td><td>现有</td></tr>
+    <tr><td>腿箍（关键）</td><td>旧杂志或硬纸板卷两条长条，用<strong>易撕纸胶带</strong>绑在腿侧，关节处预先撕开一半；加演时一扯即断、碎片落下。</td><td class="price">约 3 元</td><td>需做</td></tr>
+    <tr><td>角色标识</td><td>手写 JENNY / DOROTHY HARRIS 纸牌、纸折司机帽、妈妈的旧布袋或帽子（从家里带）。</td><td class="price">0 元</td><td>需做</td></tr>
+    <tr><td>欺负道具</td><td>废纸揉团，只轻抛向地面、禁砸人；A4 纸画「车把」替代自行车。</td><td class="price">0 元</td><td>需做</td></tr>
+    <tr><td>音效</td><td>手机放《Forrest Gump Suite》或免费音效；敲桌＝车门开、跺脚＝奔跑、拍腿＝腿箍散架。</td><td class="price">0 元</td><td>现有</td></tr>
+    <tr><td>台词卡</td><td>A5 手写卡，旁白与阿甘各一份；也可直接把台词抄在课本上。</td><td class="price">约 2 元</td><td>选做</td></tr>
+  </table>
+  <div class="total"><span>预计合计</span><b>约 5 元</b><span>上限 10 元；全部可用教室现有物品替代到 <strong>0 元</strong></span></div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin:0 0 8px;font-size:15px;color:var(--navy)">道具认领清单（勾选后会保存）</h3>
+    <label class="checkline"><input type="checkbox" data-task="课桌长椅与 SCHOOL BUS 纸牌"><span>课桌长椅 + SCHOOL BUS 纸牌（演出前 10 分钟摆好）</span></label>
+    <label class="checkline"><input type="checkbox" data-task="纸板腿箍 × 2（含预先撕开一半的胶带）"><span>纸板腿箍 × 2，关节处胶带预先撕开一半，试扯一次</span></label>
+    <label class="checkline"><input type="checkbox" data-task="JENNY / DOROTHY HARRIS 胸牌与纸折司机帽"><span>JENNY / DOROTHY HARRIS 胸牌、纸折司机帽</span></label>
+    <label class="checkline"><input type="checkbox" data-task="废纸团与 A4 纸车把"><span>废纸团若干 + A4 纸「车把」（加演才需要）</span></label>
+    <label class="checkline"><input type="checkbox" data-task="BGM 与音效试音"><span>手机 BGM 与三种现场音效，提前试音一次</span></label>
+    <label class="checkline"><input type="checkbox" data-task="A5 台词卡"><span>A5 台词卡：旁白、阿甘、珍妮各一份</span></label>
+  </div>
+  <div class="warn" style="margin-top:14px"><strong>禁用清单：</strong>真自行车、任何硬物投掷、绳子或铁丝绑腿、推搡与扑倒。腿箍只能用易撕纸胶带，加演全程慢动作。</div>
+</section>
+
+<!-- 07 -->
+<section id="s7">
+  <div class="sec-head"><span class="sec-num">07</span><h2>排练 · 安全 · 应急</h2><span class="hint">三次 × 20 分钟即可上台</span></div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin:0 0 12px;font-size:15px;color:var(--navy)">排练安排</h3>
+      <div class="step"><div class="n">1</div><p><strong>第 1 次 · 对词定节奏</strong>：全员围读，重点磨被拒三连的加速、珍妮开口前的 2 秒安静、阿甘慢半拍。</p></div>
+      <div class="step"><div class="n">2</div><p><strong>第 2 次 · 带桌椅走位</strong>：按站位图摆课桌，走上车→过道→落座→右侧转场的全部动线，定好每个人坐哪。</p></div>
+      <div class="step"><div class="n">3</div><p><strong>第 3 次 · 全流程计时</strong>：带道具、带音效完整跑一遍，卡表；超过 9 分钟就砍加演或压旁白。</p></div>
+      <div class="step"><div class="n">+</div><p><strong>演出前 10 分钟</strong>：只摆桌椅、贴纸牌、试一次腿箍与 BGM，不再改词。</p></div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 12px;font-size:15px;color:var(--navy)">应急预案</h3>
+      <div class="checkline"><span style="color:var(--red);font-weight:700;min-width:76px">忘词</span><span>旁白直接接下一句，或把该句改成旁白转述，不冷场。</span></div>
+      <div class="checkline"><span style="color:var(--red);font-weight:700;min-width:76px">腿箍没断</span><span>胶带预先撕开一半；真没断就由阿甘用手一扯、自己把纸板拿下，效果一样。</span></div>
+      <div class="checkline"><span style="color:var(--red);font-weight:700;min-width:76px">超时</span><span>直接砍 5:00–7:30 加演段，收束句后谢幕，约 6 分钟。</span></div>
+      <div class="checkline"><span style="color:var(--red);font-weight:700;min-width:76px">人少</span><span>Boy 合并为 2 人、旁白由司机兼、无声动作省略。</span></div>
+      <div class="checkline"><span style="color:var(--red);font-weight:700;min-width:76px">没音箱</span><span>全部改用现场音效：敲桌、跺脚、拍腿，BGM 可不要。</span></div>
+      <div class="checkline"><span style="color:var(--red);font-weight:700;min-width:76px">场地更小</span><span>课桌只摆一排、加演改原地高抬腿跑，不外圈绕场。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section id="s8">
+  <div class="sec-head"><span class="sec-num">08</span><h2>组内待定事项</h2><span class="hint">讨论时勾选，结论可一键复制</span></div>
+  <div class="vote">
+    <label class="row"><input type="checkbox" data-vote="保留加演「Run, Forrest, Run!」（8 分钟版）"><div>保留加演「Run, Forrest, Run!」，演 8 分钟完整版<span>不勾选＝只演课文校车片段，约 6 分钟，同样达标</span></div></label>
+    <label class="row"><input type="checkbox" data-vote="使用《Forrest Gump Suite》BGM"><div>使用《Forrest Gump Suite》作背景音乐<span>不勾选＝只用敲桌、跺脚、拍腿三种现场音效，零设备依赖</span></div></label>
+    <label class="row"><input type="checkbox" data-vote="旁白英文长句完整保留"><div>旁白英文长句完整保留（还原度优先）<span>不勾选＝长旁白可略作删节，只留 sweetest voice 等关键句</span></div></label>
+    <label class="row"><input type="checkbox" data-vote="课桌按两排相对长椅摆放"><div>课桌按两排相对长椅摆，中间留 1 m 过道<span>不勾选＝改用单排长椅 + 更紧凑站位，适合场地被压缩时</span></div></label>
+    <label class="row"><input type="checkbox" data-vote="珍妮用胸牌 + 浅色外套做角色标识"><div>珍妮用「JENNY 胸牌 + 浅色外套」做最小角色标识<span>全员男生，只做角色区分，不做性别还原</span></div></label>
+    <label class="row"><input type="checkbox" data-vote="演出全程录像留档"><div>安排一人用手机全程录像留档<span>不占表演区，站观众席后方即可</span></div></label>
+    <div class="btnrow">
+      <button class="act" onclick="copyResult()">复制讨论结论</button>
+      <button class="act ghost" onclick="window.print()">打印 / 存为 PDF</button>
+      <button class="act ghost" onclick="resetAll()">清空本页填写</button>
+    </div>
+    <div id="copyMsg"></div>
+  </div>
+</section>
+
+<footer>
+  <p>依据：译林版高中英语必修第二册 Unit 1《Lights, camera, action!》Extended reading《Forrest Gump (Excerpt)》，台词取课文原句；加演段取电影紧接的「Run, Forrest, Run!」场景。</p>
+  <p>本页为组内讨论用可视化版；另附《阿甘正传片段_教室表演规划.docx》为简练打印版。本页填写的角色与勾选仅保存在当前浏览器本机，不会上传。</p>
+</footer>
+
+</div>
+
+<script>
+  function tg(el){ el.classList.toggle('open');
+    var a=el.querySelector('.arrow'); if(a) a.textContent = el.classList.contains('open') ? '收起 −' : '展开 +'; }
+
+  function setView(v,btn){
+    document.querySelectorAll('.switch button').forEach(function(b){b.classList.remove('on')});
+    btn.classList.add('on');
+    document.getElementById('viewBus').setAttribute('opacity', v==='bus'?'1':'0.18');
+    document.getElementById('viewRun').setAttribute('opacity', v==='run'?'1':'0.18');
+  }
+
+  var KEY='fg_plan_v1';
+  function load(){
+    try{ var d=JSON.parse(localStorage.getItem(KEY)||'{}');
+      document.querySelectorAll('[data-role]').forEach(function(i){ if(d[i.dataset.role]!==undefined) i.value=d[i.dataset.role]; });
+      document.querySelectorAll('[data-task],[data-vote]').forEach(function(c){
+        var k=c.dataset.task||c.dataset.vote; if(d[k]!==undefined) c.checked=d[k]; });
+    }catch(e){}
+  }
+  function save(){
+    var d={};
+    document.querySelectorAll('[data-role]').forEach(function(i){ d[i.dataset.role]=i.value; });
+    document.querySelectorAll('[data-task],[data-vote]').forEach(function(c){ d[c.dataset.task||c.dataset.vote]=c.checked; });
+    try{ localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){}
+  }
+  document.addEventListener('input',function(e){ if(e.target.matches('[data-role]')) save(); });
+  document.addEventListener('change',function(e){ if(e.target.matches('[data-task],[data-vote]')) save(); });
+
+  function copyResult(){
+    var lines=['《阿甘正传》片段表演 · 组内讨论结论',''];
+    lines.push('【角色分工】');
+    document.querySelectorAll('[data-role]').forEach(function(i){ lines.push('  '+(i.dataset.role)+'：'+(i.value.trim()||'待定')); });
+    lines.push('','【已确认事项】');
+    var any=false;
+    document.querySelectorAll('[data-vote]').forEach(function(c){ if(c.checked){ lines.push('  [已定] '+c.dataset.vote); any=true; } });
+    if(!any) lines.push('  （暂无）');
+    lines.push('','【道具进度】');
+    document.querySelectorAll('[data-task]').forEach(function(c){ lines.push('  '+(c.checked?'[已备] ':'[待做] ')+c.dataset.task); });
+    var txt=lines.join('\n');
+    var msg=document.getElementById('copyMsg');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){msg.textContent='已复制，可直接粘贴到群聊。';},function(){fallback(txt,msg);});
+    } else fallback(txt,msg);
+  }
+  function fallback(txt,msg){
+    var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); msg.textContent='已复制，可直接粘贴到群聊。'; }
+    catch(e){ msg.textContent='复制受限，请手动全选下方文本：'+txt.slice(0,60)+'…'; }
+    document.body.removeChild(ta);
+  }
+  function resetAll(){
+    if(!confirm('清空本页填写的角色与勾选？')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    document.querySelectorAll('[data-role]').forEach(function(i){i.value='';});
+    document.querySelectorAll('[data-task],[data-vote]').forEach(function(c){c.checked=false;});
+    document.getElementById('copyMsg').textContent='已清空。';
+  }
+  load();
+</script>
+</body>
+</html>
